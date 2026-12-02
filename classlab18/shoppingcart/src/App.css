@@ -1,0 +1,249 @@
+.App {
+  min-height: 100vh;
+  padding: 40px 24px;
+  box-sizing: border-box;
+  background: #f6f7f9;
+  color: #1f2933;
+}
+
+.apptitle {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.1;
+  color: #176b45;
+}
+
+.producttitle {
+  margin: 0 auto 20px;
+  max-width: 960px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #dfe7e2;
+  font-size: 1.5rem;
+}
+
+.cardcontainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+  justify-content: center;
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 330px;
+  padding: 20px;
+  border: 1px solid #e3e8e5;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(31, 41, 51, 0.09);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(31, 41, 51, 0.12);
+}
+
+.card img {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 8px 8px rgba(31, 41, 51, 0.12));
+}
+
+.productname {
+  width: 100%;
+  margin: 0 0 16px;
+  text-align: center;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.productname s {
+  display: block;
+  margin-top: 8px;
+  color: #8a9299;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.productname span {
+  color: #176b45;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.btn_addcart {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: #176b45;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn_addcart:hover {
+  background: #125737;
+}
+
+.btn_addcart:active {
+  transform: scale(0.98);
+}
+
+@media (max-width: 600px) {
+  .App {
+    padding: 24px 16px;
+  }
+
+  .cardcontainer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.emptymsg {
+  grid-column: 1 / -1;
+  margin: 32px 0;
+  padding: 32px 24px;
+  border: 1px dashed #bcc8c1;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #657078;
+  text-align: center;
+  font-size: 1.125rem;
+}
+
+.cartpage .cardcontainer {
+  grid-template-columns: 1fr;
+  max-width: 760px;
+  gap: 16px;
+}
+
+.cartitem {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  grid-template-areas:
+    "image name"
+    "image price"
+    "quantity total"
+    "remove remove";
+  align-items: center;
+  gap: 10px 20px;
+  min-height: 190px;
+  padding: 20px;
+  border: 1px solid #dde6e1;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 20px rgba(31, 41, 51, 0.08);
+}
+
+.cartitemimage {
+  grid-area: image;
+  width: 96px;
+  height: 96px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 8px rgba(31, 41, 51, 0.12));
+}
+
+.cartitemname,
+.cartitemprice,
+.cartitemquantity,
+.cartitemtotal {
+  margin: 0;
+}
+
+.cartitemname {
+  grid-area: name;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #176b45;
+}
+
+.cartitemprice {
+  grid-area: price;
+  color: #657078;
+}
+
+.cartitemquantity {
+  grid-area: quantity;
+  font-weight: 600;
+}
+
+.cartitemtotal {
+  grid-area: total;
+  font-weight: 700;
+  text-align: right;
+}
+
+.removebtn {
+  grid-area: remove;
+  justify-self: end;
+  min-width: 120px;
+  padding: 10px 16px;
+  border: 1px solid #b33a3a;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #b33a3a;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.removebtn:hover {
+  background: #b33a3a;
+  color: #ffffff;
+}
+
+.carttotal {
+  grid-column: 1 / -1;
+  margin: 8px 0 0;
+  padding: 18px 22px;
+  border-radius: 12px;
+  background: #176b45;
+  color: #ffffff;
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 700;
+  box-shadow: 0 8px 20px rgba(23, 107, 69, 0.18);
+}
+
+@media (max-width: 600px) {
+  .cartitem {
+    grid-template-columns: 72px 1fr;
+    grid-template-areas:
+      "image name"
+      "image price"
+      "quantity quantity"
+      "total total"
+      "remove remove";
+    gap: 8px 12px;
+    padding: 16px;
+  }
+
+  .cartitemimage {
+    width: 72px;
+    height: 72px;
+  }
+
+  .cartitemtotal {
+    text-align: left;
+  }
+
+  .removebtn {
+    width: 100%;
+  }
+
+  .carttotal {
+    text-align: center;
+  }
+}
