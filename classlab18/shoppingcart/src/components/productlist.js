@@ -3,6 +3,7 @@ import apple from '../images/apple.png';
 import grapes from '../images/grapes.png';
 import orange from '../images/orange.png';
 
+//Create a list of products with metadata
 const products = [
   { id: 1, name: 'Apple', price: 1, was: 2.5, image: apple },
   { id: 2, name: 'Grapes', price: 1.5, was: 2.8, image: grapes },
@@ -18,18 +19,12 @@ const ProductList = ({ addtoCart }) => {
          products.map((product) => {
             return (
            <div key={product.id} className='card'>
-                   <img src={product.image} alt={product.name} />
+                   <img src={product.image} />
                    <p className='productname'>{product.name}
                        <s>${product.was}/lb</s>
                        <span>${product.price}</span> /lb
                   </p>
-                    <button
-                      type='button'
-                      className='btn_addcart'
-                      onClick={() => addtoCart(product)}
-                    >
-                      Add to Cart
-                    </button>
+                    <button className='btn_addtocart' onClick={() => addtoCart(product)}>Add to Cart</button>
             </div>
            )
          })

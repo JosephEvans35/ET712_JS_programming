@@ -2,6 +2,7 @@ import { useState } from 'react';
 import './App.css';
 
 function App() {
+
   const messages = [
     "I think, therefore I am",
     "I have a dream",
@@ -9,6 +10,17 @@ function App() {
   ];
 
   const [counter, setCounter] = useState(1);
+
+  // Open and close button state 
+  const [isopen, setIsopen] = useState(false);
+
+  const[inputs, setInput] = useState({})
+
+  const handle_changes = function(event) {
+    const name = event.target.name
+    const  
+  }
+  const[mygender, setMygender]
 
   return (
     <div className='App'>
@@ -26,6 +38,72 @@ function App() {
           <button onClick={() => { if (counter < messages.length) setCounter(counter + 1); }}>Next</button>
         </div>
       </section>
+
+      <h1>Open and close session</h1>
+      <section className='container'>
+      <div className='info'>
+        <b>Cat (Felis catus)</b>, commonly referred to as the domesticated cat or a house cat. <button onClick={() => setIsopen(!isopen)} className='readmore'>{isopen ? "Hide" : "Read More"}</button>
+      </div>
+
+      <article>
+        {
+        isopen &&
+        (
+        <div className='readmore'>
+          The cat (Felis catus), also called domestic cat and house cat, is a small domesticated carnivorous mammal. It is a member of Felidae, the family of mammals in the order Carnivora also colloquially referred to as cats. An obligate carnivore requiring a predominantly meat-based diet, it has retractable claws adapted to killing small prey species such as mice and rats. It has a strong, flexible body, quick reflexes, and sharp teeth, and its night vision and sense of smell are well developed. It is a social species, but a solitary hunter and a crepuscular predator. Cat communication includes meowing, purring, trilling, hissing, growling, grunting, body language, and scent marking. It can hear sounds too faint or too high in frequency for human ears, such as those made by small mammals. It secretes and perceives pheromones. Cat intelligence is evident in its ability to adapt, learn through observation, and solve problems. The domestic cat is the only domesticated species of the family Felidae.
+        </div>
+        )
+      }
+    </article>
+  </section>
+
+  <h1>Forms</h1>
+  <form className='myform'>
+  <fieldset>
+  <legend>
+  Form in ReactJS
+  </legend>
+  <div className='formgroup'>
+    <label>
+      Enter Username 
+      <input
+      type='text'
+      id='name'
+      className='inputstyle'
+      name='username'
+      placeholder='Type the username...'
+      onChange={(e)=>setUsername(e.target.value)}
+      value={}
+      />
+    </label>
+  </div>
+  <div className='formgroup'>
+    <label> Ender lucky number:
+      <input
+      type='number'
+      id='luckynumber'
+      name='luckynumber'
+      value={input.luckynumber}
+      onChange={handle_changes}
+      />
+    </label>
+  </div>
+  <div className='formgroup'>
+    <label> Select a Gender:
+      <select value=
+      
+    </label>
+
+
+  </div>
+
+  <button type='submit' className='btnsubmit'>Submit</button>
+  </fieldset>
+  </form>
+
+  <h2>From result</h2>
+  <p>The Username = {inputs.username}</p>
+
     </div>
   );
 }

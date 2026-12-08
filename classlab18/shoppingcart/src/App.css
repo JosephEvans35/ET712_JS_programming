@@ -179,6 +179,81 @@
   font-weight: 600;
 }
 
+.quantity-controls {
+  grid-area: quantity;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quantity-label {
+  font-weight: 600;
+}
+
+.quantity-value {
+  min-width: 1.5em;
+  text-align: center;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.quantity-normal {
+  color: #176b45;
+}
+
+.quantity-high {
+  color: #a45b00;
+}
+
+.quantity-empty {
+  color: #b33a3a;
+}
+
+.quantitybtn,
+.resetbtn {
+  padding: 8px 12px;
+  border: 1px solid #176b45;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #176b45;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.quantitybtn:hover:not(:disabled),
+.resetbtn:hover:not(:disabled) {
+  background: #176b45;
+  color: #ffffff;
+}
+
+.quantitybtn:disabled,
+.resetbtn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.resetbtn {
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.quantity-text {
+  animation: quantity-appear 0.22s ease-out;
+}
+
+@keyframes quantity-appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .cartitemtotal {
   grid-area: total;
   font-weight: 700;
@@ -243,7 +318,17 @@
     width: 100%;
   }
 
+  .quantity-controls {
+    grid-area: quantity;
+  }
+
   .carttotal {
     text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quantity-text {
+    animation: none;
   }
 }

@@ -17,5 +17,8 @@
   "bugs": {
     "url": "https://github.com/JosephEvans35/ET712_JS_programming/issues"
   },
-  "homepage": "https://github.com/JosephEvans35/ET712_JS_programming#readme"
+  "homepage": "https://github.com/JosephEvans35/ET712_JS_programming#readme",
+  "dependencies": {
+    "react-router-dom": "^7.18.7"
+  }
 }
