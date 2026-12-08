@@ -14,13 +14,12 @@ function App() {
   // Open and close button state 
   const [isopen, setIsopen] = useState(false);
 
-  const[inputs, setInput] = useState({})
+  const [inputs, setInput] = useState({});
 
   const handle_changes = function(event) {
-    const name = event.target.name
-    const  
-  }
-  const[mygender, setMygender]
+    const { name, value } = event.target;
+    setInput({ ...inputs, [name]: value });
+  };
 
   return (
     <div className='App'>
@@ -58,7 +57,7 @@ function App() {
   </section>
 
   <h1>Forms</h1>
-  <form className='myform'>
+  <form className='myform' onSubmit={(event) => event.preventDefault()}>
   <fieldset>
   <legend>
   Form in ReactJS
@@ -72,8 +71,8 @@ function App() {
       className='inputstyle'
       name='username'
       placeholder='Type the username...'
-      onChange={(e)=>setUsername(e.target.value)}
-      value={}
+      onChange={handle_changes}
+      value={inputs.username || ''}
       />
     </label>
   </div>
@@ -83,15 +82,19 @@ function App() {
       type='number'
       id='luckynumber'
       name='luckynumber'
-      value={input.luckynumber}
+      value={inputs.luckynumber || ''}
       onChange={handle_changes}
       />
     </label>
   </div>
   <div className='formgroup'>
     <label> Select a Gender:
-      <select value=
-      
+      <select name='gender' value={inputs.gender || ''} onChange={handle_changes}>
+        <option value=''>Select a gender</option>
+        <option value='female'>Female</option>
+        <option value='male'>Male</option>
+        <option value='other'>Other</option>
+      </select>
     </label>
 
 
@@ -103,6 +106,8 @@ function App() {
 
   <h2>From result</h2>
   <p>The Username = {inputs.username}</p>
+  <p>The Lucky Number = {inputs.luckynumber}</p>
+  <p>The Gender = {inputs.gender}</p>
 
     </div>
   );
