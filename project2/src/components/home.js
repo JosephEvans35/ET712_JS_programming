@@ -1,111 +1,134 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import products from '../data/products';
-import Card from './card';
-import ModalWindow from './modalwindow';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
-function Home({
-  catalogProducts = products,
-  heading = 'Explore Our Comics & Manga',
-  onAddToCart
-}) {
-  const navigate = useNavigate();
+// Define the catalog page and accept products, a heading, and a cart callback.
+function Home({ products, heading = 'Comics & Manga', onAddToCart }) {
+  // Store the current search text.
   const [searchTerm, setSearchTerm] = useState('');
-  const [highlightedId, setHighlightedId] = useState(null);
+  // Store the product whose details are currently open in the modal.
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const highlightTimeout = useRef(null);
 
-  useEffect(() => () => window.clearTimeout(highlightTimeout.current), []);
+  // Filter products by title using trimmed, case-insensitive text matching.
+  const visibleProducts = products.filter((product) =>
+    product.title.toLowerCase().includes(searchTerm.trim().toLowerCase())
+  );
 
-  function handleSearch(event) {
-    event.preventDefault();
-    const query = searchTerm.trim().toLocaleLowerCase();
-    if (!query) return;
-
-    const matchedProduct = catalogProducts.find(
-      (product) => product.title.toLocaleLowerCase() === query
-    );
-
-    if (!matchedProduct) {
-      navigate('/not-found');
-      return;
-    }
-
-    window.clearTimeout(highlightTimeout.current);
-    setHighlightedId(matchedProduct.id);
-
-    const card = document.getElementById(`product-${matchedProduct.id}`);
-    if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-    highlightTimeout.current = window.setTimeout(() => {
-      setHighlightedId(null);
-    }, 3000);
-  }
-
+  // Render the hero, catalog grid, and optional product modal.
   return (
     <div className="home-container">
+      {/* Display the hero banner and catalog search controls. */}
       <header className="hero-banner">
         <div className="hero-content">
+          {/* Show the main promotional heading. */}
           <h1>Find your next panel-by-panel adventure</h1>
-          <p>Discover stories told panel by panel, from comics to manga.</p>
-          <form onSubmit={handleSearch} className="search-form" role="search">
-            <label className="search-label" htmlFor="catalog-search">
-              Search by title
-            </label>
+          {/* Describe the type of stories in the catalog. */}
+          <p>Discover simple stories from comics and manga.</p>
+          {/* Group the search label, input, and comics link. */}
+          <div className="search-form" role="search">
+            {/* Label the search input for screen readers and click targeting. */}
+            <label className="search-label" htmlFor="catalog-search">Search by title</label>
+            {/* Render the controlled search field. */}
             <input
               id="catalog-search"
               type="search"
-              placeholder="Search titles in this collection"
+              placeholder="Search titles"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               className="search-input"
             />
-            <button type="submit" className="search-btn">Search</button>
-          </form>
-          <Link to="/comics" className="cta-button">Browse comics</Link>
+            {/* Link to the filtered comics route. */}
+            <Link to="/comics" className="cta-button">Browse comics</Link>
+          </div>
         </div>
       </header>
 
+      {/* Display the filtered catalog section. */}
       <section className="featured-section" aria-labelledby="catalog-title">
-        <h2 id="catalog-title">{heading} ({catalogProducts.length})</h2>
-        <div className="book-grid">
-          {catalogProducts.map((product) => (
-            <Card
-              key={product.id}
-              product={product}
-              highlighted={highlightedId === product.id}
-              onOpen={setSelectedProduct}
-              onAddToCart={onAddToCart}
-            />
-          ))}
-        </div>
+        {/* Show the catalog heading and number of visible matches. */}
+        <h2 id="catalog-title">{heading} ({visibleProducts.length})</h2>
+        {/* Display an empty message when no product titles match. */}
+        {visibleProducts.length === 0 ? (
+          <p className="empty-cart">No titles match that search.</p>
+        ) : (
+          <div className="book-grid">
+            {visibleProducts.map((product) => (
+              <article className="book-card" key={product.id}>
+                {/* Show the product category badge. */}
+                <span className="card-badge">{product.category}</span>
+                {/* Make the preview open the product details modal. */}
+                <button
+                  type="button"
+                  className="product-preview"
+                  onClick={() => setSelectedProduct(product)}
+                  aria-label={`Learn about ${product.title}`}
+                >
+                  {/* Show the product cover image. */}
+                  <img src={product.image} alt="" className="book-image" />
+                  {/* Show the product title under the image. */}
+                  <span className="product-preview-title">{product.title}</span>
+                </button>
+                {/* Group the creator, price, and add-to-cart control. */}
+                <div className="book-info">
+                  {/* Show the product creator. */}
+                  <p className="author">by {product.creator}</p>
+                  {/* Convert cents to dollars and format the price. */}
+                  <p className="price">${(product.priceCents / 100).toFixed(2)}</p>
+                  {/* Call the parent add-to-cart function with this product. */}
+                  <button
+                    type="button"
+                    className="buy-btn"
+                    onClick={() => onAddToCart(product)}
+                  >
+                    Add to Cart
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
-      <section className="services-section" aria-labelledby="info-title">
-        <h2 id="info-title">A Catalog for Curious Readers</h2>
-        <div className="services-grid">
-          <article className="service-card">
-            <h3>Explore comics</h3>
-            <p>Discover fictional adventures, mysteries, and heroes in comic form.</p>
-          </article>
-          <article className="service-card">
-            <h3>Browse manga</h3>
-            <p>Find sample fantasy, science-fiction, and everyday-life manga stories.</p>
-          </article>
-          <article className="service-card">
-            <h3>Easy cart updates</h3>
-            <p>Choose quantities, add titles, and update your cart at any time.</p>
-          </article>
-        </div>
-      </section>
+      {/* Render the details modal only after a product is selected. */}
       {selectedProduct && (
-        <ModalWindow
-          product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
-        />
+        <div className="modal-backdrop" onClick={() => setSelectedProduct(null)}>
+          {/* Create an accessible dialog and prevent backdrop clicks inside it. */}
+          <section
+            className="product-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-details-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {/* Render the close button for the modal. */}
+            <button
+              type="button"
+              className="modal-close"
+              onClick={() => setSelectedProduct(null)}
+              aria-label="Close details"
+            >
+              &times;
+            </button>
+            {/* Show the selected product's cover image. */}
+            <img src={selectedProduct.image} alt="" className="modal-image" />
+            {/* Group the selected product's details and price. */}
+            <div className="modal-info">
+              {/* Show the selected product category. */}
+              <span className="card-badge">{selectedProduct.category}</span>
+              {/* Show the selected product title. */}
+              <h2 id="product-details-title">{selectedProduct.title}</h2>
+              {/* Show the selected product creator. */}
+              <p className="author">by {selectedProduct.creator}</p>
+              {/* Show the selected product description. */}
+              <p>{selectedProduct.description}</p>
+              {/* Convert cents to dollars and show the modal price. */}
+              <p className="price">${(selectedProduct.priceCents / 100).toFixed(2)}</p>
+            </div>
+          </section>
+        </div>
       )}
     </div>
   );
 }
 
+// Export Home for use as a routed page component.
 export default Home;
