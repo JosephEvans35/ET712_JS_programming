@@ -8,6 +8,8 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Navbar from './components/navbar';
 // Import the reusable catalog page.
 import Home from './components/home';
+// Import the manga-only catalog page.
+import Manga from './components/manga';
 // Import the About page.
 import About from './components/about';
 // Import the cart page.
@@ -69,8 +71,14 @@ function App() {
         <main className="main-content">
           {/* Render only routes that match the current URL. */}
           <Routes>
-            {/* Render the full catalog at the root URL. */}
-            <Route path="/" element={<Home products={products} onAddToCart={addToCart} />} />
+            {/* Render comics only at the root URL. */}
+            <Route path="/" element={
+              <Home
+                products={products.filter((product) => product.type === 'comic')}
+                heading="Comics"
+                onAddToCart={addToCart}
+              />
+            } />
             {/* Render only products whose type is comic at the /comics URL. */}
             <Route path="/comics" element={
               <Home
@@ -78,6 +86,10 @@ function App() {
                 heading="Comics"
                 onAddToCart={addToCart}
               />
+            } />
+            {/* Render manga products using the shared catalog layout. */}
+            <Route path="/manga" element={
+              <Manga products={products} onAddToCart={addToCart} />
             } />
             {/* Render the cart and pass its state and update functions. */}
             <Route path="/cart" element={

@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 // Define the catalog page and accept products, a heading, and a cart callback.
-function Home({ products, heading = 'Comics & Manga', onAddToCart }) {
+function Home({ products, heading = 'Comics', onAddToCart }) {
   // Store the current search text.
   const [searchTerm, setSearchTerm] = useState('');
   // Store the product whose details are currently open in the modal.
   const [selectedProduct, setSelectedProduct] = useState(null);
 
-  // Filter products by title using trimmed, case-insensitive text matching.
+  // Exclude manga products, then filter the remaining titles by search text.
   const visibleProducts = products.filter((product) =>
+    product.category.toLowerCase() !== 'manga' &&
     product.title.toLowerCase().includes(searchTerm.trim().toLowerCase())
   );
 
