@@ -37,8 +37,8 @@ function Navbar({ cartCount }) {
           </li>
           {/* Add the cart link and display the live item count. */}
           <li className="nav-item">
-            <Link to="/cart" className="nav-links" aria-label={`Go to Cart, ${cartCount} items`}>
-              Cart ({cartCount})
+            <Link to="/cart" className="nav-links">
+              Go to Cart ({cartCount})
             </Link>
           </li>
         </ul>

@@ -1,25 +1,32 @@
 // Import React to support JSX syntax.
 import React from 'react';
 
+// New York sales tax rate, represented as a decimal percentage.
+const NY_SALES_TAX_RATE = 0.0816;
+
 // Define the cart page and receive cart data plus update callbacks.
 function Cart({ cart, updateQuantity, removeFromCart }) {
-  // Calculate the cart total from each item's cents price and quantity.
-  const total = cart.reduce(
-    (sum, item) => sum + (item.priceCents / 100) * item.quantity,
+  // Sum item prices in cents to avoid floating-point currency calculations.
+  const subtotalCents = cart.reduce(
+    (sum, item) => sum + item.priceCents * item.quantity,
     0
   );
+  // Round the tax to the nearest cent.
+  const taxCents = Math.round(subtotalCents * NY_SALES_TAX_RATE);
+  // Add the rounded tax to the subtotal to get the final amount.
+  const totalCents = subtotalCents + taxCents;
 
   // Render the cart page.
   return (
     <div className="cart-container">
       {/* Display the page heading. */}
       <h1>Shopping Cart</h1>
-      {/* Show an empty message or the populated cart layout. */}
-      {cart.length === 0 ? (
-        <p className="empty-cart">Your cart is empty.</p>
-      ) : (
-        <div className="cart-layout">
-          {/* Render the list of cart items on the left. */}
+      <div className="cart-layout">
+        {/* Show an empty message or the products currently in the cart. */}
+        {cart.length === 0 ? (
+          <p className="empty-cart">Your cart is empty.</p>
+        ) : (
+          /* Render every cart item, including its current quantity. */
           <div className="cart-items">
             {cart.map((item) => (
               <div key={item.id} className="cart-item">
@@ -53,8 +60,8 @@ function Cart({ cart, updateQuantity, removeFromCart }) {
                 </div>
                 {/* Show the item's extended price and remove control. */}
                 <div className="cart-item-total">
-                  {/* Multiply unit price by quantity and format dollars. */}
-                  <strong>${((item.priceCents / 100) * item.quantity).toFixed(2)}</strong>
+                  {/* Multiply the item's price in cents by its quantity. */}
+                  <strong>${((item.priceCents * item.quantity) / 100).toFixed(2)}</strong>
                   {/* Call the remove callback for this item when clicked. */}
                   <button
                     type="button"
@@ -67,18 +74,28 @@ function Cart({ cart, updateQuantity, removeFromCart }) {
               </div>
             ))}
           </div>
-          {/* Render the cart summary in a side panel. */}
-          <aside className="cart-summary">
-            {/* Show the summary heading. */}
-            <h2>Cart Summary</h2>
-            {/* Display the final computed total. */}
-            <div className="summary-row summary-total">
-              <strong>Total</strong>
-              <strong>${total.toFixed(2)}</strong>
-            </div>
-          </aside>
-        </div>
-      )}
+        )}
+        {/* Always show the cost breakdown, including when the cart is empty. */}
+        <aside className="cart-summary">
+          {/* Show the summary heading. */}
+          <h2>Cart Summary</h2>
+          {/* Display the sum of all item prices before tax. */}
+          <div className="summary-row">
+            <span>Subtotal</span>
+            <span>${(subtotalCents / 100).toFixed(2)}</span>
+          </div>
+          {/* Display New York sales tax calculated from the subtotal. */}
+          <div className="summary-row">
+            <span>New York sales tax (8.16%)</span>
+            <span>${(taxCents / 100).toFixed(2)}</span>
+          </div>
+          {/* Display subtotal plus sales tax. */}
+          <div className="summary-row summary-total">
+            <strong>Total</strong>
+            <strong>${(totalCents / 100).toFixed(2)}</strong>
+          </div>
+        </aside>
+      </div>
     </div>
   );
 }
