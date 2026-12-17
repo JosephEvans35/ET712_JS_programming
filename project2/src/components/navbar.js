@@ -7,8 +7,8 @@ import { Link } from 'react-router-dom';
 function Navbar({ cartCount }) {
   // Create the inline style object for the navbar background.
   const navbarStyle = {
-    // Set the navbar background image URL.
-    backgroundImage: "url('https://images.unsplash.com/photo-8SeJUmfahu0-unsplash')",
+    // Set the navbar background image URL from the public folder.
+    backgroundImage: "url('/images/erik-mclean-8SeJUmfahu0-unsplash.jpg')",
     // Make the image cover the navbar area.
     backgroundSize: 'cover',
     // Center the background image.
@@ -38,7 +38,7 @@ function Navbar({ cartCount }) {
           {/* Add the cart link and display the live item count. */}
           <li className="nav-item">
             <Link to="/cart" className="nav-links">
-              Go to Cart ({cartCount})
+              Cart ({cartCount})
             </Link>
           </li>
         </ul>
